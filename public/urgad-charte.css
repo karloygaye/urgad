@@ -331,6 +331,14 @@ body:has(#interface-etab) .plan-card.featured {
 body:has(#interface-bo) #role-gate {
   background: var(--urgad-bg) !important;
 }
+body:has(#interface-bo) .bo-topbar,
+body:has(#interface-etab) .etab-mobile-bar {
+  background: rgba(255, 255, 255, .96);
+  color: var(--urgad-ink);
+}
+body:has(#interface-bo) .btn-dossier {
+  color: #fff;
+}
 body:has(#interface-pro) .leaflet-control-attribution,
 body:has(#interface-etab) .leaflet-control-attribution,
 body:has(#interface-bo) .leaflet-control-attribution {
