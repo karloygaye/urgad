@@ -282,6 +282,23 @@ footer{position:relative;z-index:2;width:100%;margin-top:auto;padding:26px 0 52p
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
 }
+.menu .nav-login{color:#E6EDF8;background:none;border:0;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;cursor:pointer}
+.menu .nav-login:hover{background:rgba(255,255,255,.1)}
+.login-choice{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px}
+.login-choice[hidden]{display:none}
+.login-choice-backdrop{position:absolute;inset:0;background:rgba(11,26,48,.62)}
+.login-choice-panel{position:relative;width:min(420px,100%);background:#fff;color:var(--navy);border-radius:20px;padding:28px 24px 24px;box-shadow:0 24px 50px -28px rgba(16,35,63,.45)}
+.login-choice-panel h2{font-size:28px;line-height:1.15;margin:0 0 8px;letter-spacing:-.03em}
+.login-choice-panel p{margin:0 0 8px;color:var(--muted);font-size:16px;max-width:none}
+.login-choice-panel .btn{width:100%;margin-top:12px}
+.login-choice-alt{background:#fff;color:var(--navy);border-color:#C9D4E4}
+.login-choice-alt:hover{background:var(--bg);color:var(--navy)}
+.login-choice-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--navy);font-size:26px;line-height:1;cursor:pointer}
+.login-choice-x:hover{background:var(--bg)}
+html.login-open{overflow:hidden}
+@media(max-width:860px){
+  .menu .nav-login{display:block;width:100%;text-align:left;padding:15px 12px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -312,12 +329,23 @@ footer{position:relative;z-index:2;width:100%;margin-top:auto;padding:26px 0 52p
       <ul class="menu">
         <li><a href="#besoin">Établissements</a></li>
         <li><a href="#soignants">Soignants</a></li>
-        <li><a href="/urgad-pro.html?connexion=1">Connexion</a></li>
+        <li><button type="button" class="nav-login" id="open-login" aria-haspopup="dialog" aria-controls="login-choice">Connexion</button></li>
         <li><a class="btn btn-primary btn-sm" href="/urgad-pro.html?inscription=1">Créer un compte</a></li>
       </ul>
     </nav>
   </div>
 </header>
+
+<div class="login-choice" id="login-choice" hidden>
+  <div class="login-choice-backdrop" data-close-login></div>
+  <div class="login-choice-panel" role="dialog" aria-modal="true" aria-labelledby="login-choice-title">
+    <button type="button" class="login-choice-x" data-close-login aria-label="Fermer">×</button>
+    <h2 id="login-choice-title">Connexion</h2>
+    <p>Choisissez votre espace.</p>
+    <a class="btn btn-primary" href="/urgad-pro.html?connexion=1">Je suis soignant</a>
+    <a class="btn login-choice-alt" href="/urgad-etab.html">Je suis un établissement</a>
+  </div>
+</div>
 
 <main id="contenu">
 <section class="panel hero" id="top" aria-labelledby="h1">
@@ -484,6 +512,39 @@ footer{position:relative;z-index:2;width:100%;margin-top:auto;padding:26px 0 52p
   }
   tog.addEventListener('change',function(){hdr.classList.toggle('open',tog.checked)});
   [].forEach.call(document.querySelectorAll('.menu a'),function(a){a.addEventListener('click',function(){tog.checked=false;hdr.classList.remove('open')})});
+
+  var choice = document.getElementById('login-choice');
+  var openLogin = document.getElementById('open-login');
+  var panel = choice.querySelector('[role="dialog"]');
+  var lastFocus = null;
+  function focusables(){ return panel.querySelectorAll('a[href], button:not([disabled])'); }
+  function openChoice(){
+    lastFocus = document.activeElement;
+    choice.hidden = false;
+    document.documentElement.classList.add('login-open');
+    tog.checked = false;
+    hdr.classList.remove('open');
+    var primary = panel.querySelector('a[href]');
+    if(primary) primary.focus();
+  }
+  function closeChoice(){
+    if(choice.hidden) return;
+    choice.hidden = true;
+    document.documentElement.classList.remove('login-open');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openLogin.addEventListener('click', openChoice);
+  choice.addEventListener('click', function(ev){ if(ev.target.hasAttribute('data-close-login')) closeChoice(); });
+  document.addEventListener('keydown', function(ev){
+    if(choice.hidden) return;
+    if(ev.key === 'Escape'){ ev.preventDefault(); closeChoice(); return; }
+    if(ev.key !== 'Tab') return;
+    var items = focusables();
+    if(!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if(ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+    else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+  });
 })();
 </script>
 </body>
