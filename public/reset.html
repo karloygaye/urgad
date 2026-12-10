@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nouveau mot de passe — URGAD</title>
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-700-normal.css">
+<link rel="stylesheet" href="/urgad-charte.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
-:root{--bg:#0A0E1A;--card:#161B2E;--border:rgba(255,255,255,.1);--gold:#D4AF37;--text:#F8FAFC;--muted:#94A3B8}
-body{min-height:100vh;background:radial-gradient(ellipse at top left,rgba(212,175,55,.08),transparent 45%),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:24px}
-.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px}
-h1{font-family:'Playfair Display',serif;font-size:26px;margin:12px 0 8px}
-p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:16px}
-label{display:block;font-size:12px;margin-bottom:6px;color:var(--muted)}
-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#0F1424;color:var(--text);margin-bottom:12px}
-button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#D4AF37,#F5D76E);color:#0A0E1A;margin-top:6px}
-.msg{font-size:13px;margin-top:12px}
-a{color:#E8C866}
-.err{color:#FCA5A5}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--urgad-font)}
+body{min-height:100vh;background:var(--urgad-bg);color:var(--urgad-ink);display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:420px;background:#fff;border:1px solid var(--urgad-line);border-radius:20px;padding:28px;box-shadow:var(--urgad-shadow)}
+h1{font-family:var(--urgad-display);font-size:26px;margin:12px 0 8px;color:var(--urgad-ink)}
+p{color:var(--urgad-muted);font-size:14px;line-height:1.5;margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:var(--urgad-muted)}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--urgad-line-strong);background:#fff;color:var(--urgad-ink);margin-bottom:12px}
+input:focus{outline:none;border-color:var(--urgad-blue);box-shadow:0 0 0 3px rgba(36,107,253,.2)}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:700;cursor:pointer;background:var(--urgad-blue);color:#fff;margin-top:6px}
+button:hover{background:var(--urgad-blue-h)}
+.msg{font-size:13px;margin-top:12px;color:var(--urgad-ink)}
+a{color:var(--urgad-blue-h)}
+.err{color:var(--urgad-red)}
 </style>
 <script src="native-config.js?v=20261018r"></script>
 <script src="urgad-store.js?v=20261018r"></script>
