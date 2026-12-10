@@ -97,11 +97,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/urgad-charte.css">
 <style>
-:root{--navy:#10233F;--navy-2:#0B1A30;--blue:#246BFD;--blue-h:#1B57DB;--green:#42BFA1;--gold:#D4AF37;--gold-soft:#F1D77A;--bg:#F4F7FB;--ink:#10233F;--muted:#51607A;--r:28px}
+:root{--navy:var(--urgad-navy);--navy-2:var(--urgad-navy-2);--blue:var(--urgad-blue);--blue-h:var(--urgad-blue-h);--green:var(--urgad-green);--gold:var(--urgad-gold);--gold-soft:var(--urgad-gold-soft);--bg:var(--urgad-bg);--ink:var(--urgad-ink);--muted:var(--urgad-muted);--r:var(--urgad-radius-lg)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--navy);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;font-family:var(--urgad-font);color:var(--ink);background:var(--navy);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px;border-radius:8px}
@@ -120,13 +121,6 @@ header.scrolled{background:rgba(11,26,48,.82);backdrop-filter:saturate(160%) blu
 .menu a:hover{background:rgba(255,255,255,.1)}
 .nav-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .burger{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;border-radius:16px;padding:17px 28px;border:1.5px solid transparent;line-height:1.2;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
-.btn svg{width:22px;height:22px;flex:none}
-.btn-primary{background:var(--blue);color:#fff;box-shadow:0 14px 34px -12px rgba(36,107,253,.8)}
-.btn-primary:hover{background:#3B7DFF;transform:translateY(-2px)}
-.btn-glass{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(8px)}
-.btn-glass:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
-.btn-sm{padding:11px 18px;font-size:15px;border-radius:12px}
 
 .panel{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
 .panel>.wrap{width:100%}
@@ -254,11 +248,8 @@ footer{position:relative;z-index:2;width:100%;margin-top:auto;padding:26px 0 52p
   .hero h1{font-size:clamp(36px,10.4vw,44px);max-width:none}
   .hero .lead{margin-top:14px;font-size:17px}
   .hero .cta-row{margin-top:22px;gap:10px}
-  .hero .cta-row .btn{padding:14px 18px;font-size:16px;flex:1 1 100%}
   .hero .free{margin-top:14px;font-size:14.5px}
   .scroll-cue{display:none}
-  .btn{padding:16px 22px}
-  .cta-row .btn{flex:1 1 100%}
   .split,.split.rev{padding-top:96px;padding-bottom:72px;gap:36px}
   .frame,.frame .clip{border-radius:26px}
   .req{left:10px;bottom:-24px;width:calc(100% - 28px)}
