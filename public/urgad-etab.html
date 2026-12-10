@@ -638,6 +638,7 @@ input,select,textarea{font-family:inherit}
 .plan-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="/urgad-charte.css">
 <script src="native-config.js"></script>
 <script src="urgad-store.js"></script>
 <script src="urgad-features.js"></script>
@@ -1447,7 +1448,7 @@ async function saveEtabPassword(){
   } catch(e) { toast('error','Mot de passe', e.message || 'Échec'); }
 }
 function addUrgadBaseMap(map){
-L.maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(map);
+L.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty'}).addTo(map);
 if(map.attributionControl) map.attributionControl.addAttribution('© OpenStreetMap');
 }
 function openRoute(missionId){

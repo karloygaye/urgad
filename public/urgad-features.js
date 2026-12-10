@@ -224,7 +224,7 @@
     var map = L.map(containerId, { zoomControl: false, attributionControl: true }).setView([46.6, 2.4], 5);
     L.control.zoom({ position: 'topright' }).addTo(map);
     if (typeof window.addUrgadBaseMap === 'function') window.addUrgadBaseMap(map);
-    else L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/dark' }).addTo(map);
+    else L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty' }).addTo(map);
     var pts = [];
     if (opts.origin && opts.origin.lat != null) {
       L.marker([opts.origin.lat, opts.origin.lng], { icon: pinIcon('#D4AF37', '📍', 34) }).addTo(map).bindPopup('<strong>' + esc(opts.origin.label || 'Votre position') + '</strong>');

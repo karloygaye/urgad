@@ -623,6 +623,7 @@ input,select,textarea{font-family:inherit}
 .form-row{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="/urgad-charte.css">
 
 <script src="native-config.js?v=20261017d"></script>
 <script src="urgad-store.js?v=20261017d"></script>
@@ -2059,7 +2060,7 @@ document.getElementById('modalContent').innerHTML=`
 document.getElementById('modal').classList.add('active');
 }
 function addUrgadBaseMap(map){
-L.maplibreGL({style:'https://tiles.openfreemap.org/styles/dark'}).addTo(map);
+L.maplibreGL({style:'https://tiles.openfreemap.org/styles/liberty'}).addTo(map);
 if(map.attributionControl) map.attributionControl.addAttribution('© OpenStreetMap');
 }
 function openRoute(missionId){

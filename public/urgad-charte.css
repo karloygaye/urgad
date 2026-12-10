@@ -1,0 +1,365 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* Charte URGAD — couleurs, police et composants communs.
+   La vitrine et les espaces (établissement, soignant, back-office, pages publiques)
+   s'appuient sur ces jetons. La mise en page de chaque écran reste la sienne. */
+
+:root {
+  --urgad-navy: #10233F;
+  --urgad-navy-2: #0B1A30;
+  --urgad-blue: #246BFD;
+  --urgad-blue-h: #1B57DB;
+  --urgad-blue-soft: #3B7DFF;
+  --urgad-green: #42BFA1;
+  --urgad-green-ink: #0B6B55;
+  --urgad-green-btn: #0F766E;
+  --urgad-gold: #D4AF37;
+  --urgad-gold-soft: #F1D77A;
+  --urgad-gold-ink: #8A6912;
+  --urgad-bg: #F4F7FB;
+  --urgad-ink: #10233F;
+  --urgad-muted: #51607A;
+  --urgad-card: #FFFFFF;
+  --urgad-line: #E3E9F2;
+  --urgad-line-strong: #C9D4E4;
+  --urgad-red: #B91C1C;
+  --urgad-red-btn: #DC2626;
+  --urgad-amber-ink: #9A3412;
+  --urgad-radius: 16px;
+  --urgad-radius-sm: 12px;
+  --urgad-radius-lg: 28px;
+  --urgad-shadow: 0 24px 50px -28px rgba(16, 35, 63, .45);
+  --urgad-shadow-soft: 0 8px 24px -16px rgba(16, 35, 63, .35);
+  --urgad-font: "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --urgad-display: "Playfair Display", Georgia, serif;
+}
+
+/* Boutons de la vitrine */
+body:has(.hero) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  border-radius: var(--urgad-radius);
+  padding: 17px 28px;
+  border: 1.5px solid transparent;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+body:has(.hero) .btn svg { width: 22px; height: 22px; flex: none; }
+body:has(.hero) .btn-primary {
+  background: var(--urgad-blue);
+  color: #fff;
+  box-shadow: 0 14px 34px -12px rgba(36, 107, 253, .8);
+}
+body:has(.hero) .btn-primary:hover { background: var(--urgad-blue-soft); transform: translateY(-2px); }
+body:has(.hero) .btn-glass {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .35);
+  backdrop-filter: blur(8px);
+}
+body:has(.hero) .btn-glass:hover { background: rgba(255, 255, 255, .2); transform: translateY(-2px); }
+body:has(.hero) .btn-sm { padding: 11px 18px; font-size: 15px; border-radius: var(--urgad-radius-sm); }
+
+/* Cartes, champs, badges, toasts — recettes communes */
+.urgad-card {
+  background: var(--urgad-card);
+  border: 1px solid var(--urgad-line);
+  border-radius: var(--urgad-radius);
+  box-shadow: var(--urgad-shadow-soft);
+}
+.urgad-field {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--urgad-line-strong);
+  border-radius: var(--urgad-radius-sm);
+  background: #fff;
+  color: var(--urgad-ink);
+  font: inherit;
+  font-size: 15px;
+}
+.urgad-field:focus {
+  outline: none;
+  border-color: var(--urgad-blue);
+  box-shadow: 0 0 0 3px rgba(36, 107, 253, .2);
+}
+.urgad-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  background: rgba(36, 107, 253, .1);
+  color: var(--urgad-blue-h);
+  border: 1px solid rgba(36, 107, 253, .22);
+}
+.urgad-toast {
+  background: #fff;
+  color: var(--urgad-ink);
+  border: 1px solid var(--urgad-line);
+  border-radius: var(--urgad-radius-sm);
+  box-shadow: var(--urgad-shadow);
+  padding: 14px 18px;
+}
+
+@media (max-width: 640px) {
+  body:has(.hero) .btn { padding: 16px 22px; }
+  body:has(.hero) .hero .cta-row .btn { padding: 14px 18px; font-size: 16px; flex: 1 1 100%; }
+  body:has(.hero) .cta-row .btn { flex: 1 1 100%; }
+}
+
+/* Espaces établissement, soignant et back-office.
+   Les sélecteurs existants sont conservés : seules les couleurs, la police,
+   les rayons et les ombres changent. */
+body:has(#interface-pro),
+body:has(#interface-etab),
+body:has(#interface-bo) {
+  --bg: var(--urgad-bg);
+  --bg-soft: #E7EEF8;
+  --bg-card: var(--urgad-card);
+  --bg-elevated: #ffffff;
+  --surface: #F4F7FB;
+  --surface-hover: #E7EEF8;
+  --border: var(--urgad-line);
+  --border-strong: var(--urgad-line-strong);
+  --gold: var(--urgad-blue);
+  --gold-soft: var(--urgad-blue-h);
+  --emerald: var(--urgad-green-btn);
+  --emerald-soft: var(--urgad-green-ink);
+  --blue: var(--urgad-blue);
+  --red: var(--urgad-red);
+  --amber: var(--urgad-amber-ink);
+  --text: var(--urgad-ink);
+  --text-muted: var(--urgad-muted);
+  --text-dim: #51607A;
+  --gradient-gold: linear-gradient(135deg, var(--urgad-blue) 0%, var(--urgad-blue-soft) 100%);
+  --gradient-emerald: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+  --shadow: var(--urgad-shadow);
+  --shadow-soft: var(--urgad-shadow-soft);
+  background: var(--urgad-bg);
+  color: var(--urgad-ink);
+}
+body:has(#interface-pro) *,
+body:has(#interface-etab) *,
+body:has(#interface-bo) * {
+  font-family: var(--urgad-font);
+}
+body:has(#interface-pro) h1,
+body:has(#interface-pro) h2,
+body:has(#interface-etab) h1,
+body:has(#interface-etab) h2,
+body:has(#interface-bo) h1,
+body:has(#interface-bo) h2,
+body:has(#interface-pro) .form-screen h1,
+body:has(#interface-etab) .gate-aside h1,
+body:has(#interface-etab) .gate-card h2,
+body:has(#interface-etab) .etab-topbar h1,
+body:has(#interface-bo) .bo-topbar h1 {
+  font-family: var(--urgad-display);
+}
+
+body:has(#interface-pro) .phone-frame {
+  background: #fff;
+  border-color: var(--urgad-line);
+  box-shadow: 0 30px 70px -28px rgba(16, 35, 63, .45);
+}
+body:has(#interface-pro) .phone-screen { background: var(--urgad-bg); }
+body:has(#interface-pro) .phone-header,
+body:has(#interface-pro) .bottom-nav,
+body:has(#interface-pro) .profile-sub-header,
+body:has(#interface-pro) .apply-bar,
+body:has(#interface-pro) .map-header,
+body:has(#interface-pro) .map-panel,
+body:has(#interface-pro) .chat-input,
+body:has(#interface-etab) .gate-panel,
+body:has(#interface-pro) .interface-switcher,
+body:has(#interface-etab) .interface-switcher,
+body:has(#interface-bo) .interface-switcher {
+  background: rgba(255, 255, 255, .96);
+  color: var(--urgad-ink);
+}
+body:has(#interface-pro) .detail-hero,
+body:has(#interface-pro) .welcome-illustration,
+body:has(#interface-pro) .profile-cover,
+body:has(#interface-pro) .profile-header-info,
+body:has(#interface-etab) .detail-hero,
+body:has(#interface-bo) .detail-hero,
+body:has(#interface-bo) .detail-hero-bo {
+  background: #fff;
+  color: var(--urgad-ink);
+}
+body:has(#interface-pro) .detail-hero::before,
+body:has(#interface-pro) .profile-cover::before,
+body:has(#interface-pro) .profile-header-info::before,
+body:has(#interface-pro) .welcome-illustration::before,
+body:has(#interface-pro) .welcome-illustration::after,
+body:has(#interface-pro) .splash::before {
+  opacity: .25;
+}
+body:has(#interface-pro) .splash {
+  background: radial-gradient(ellipse at top, #17408A 0%, var(--urgad-navy) 70%);
+  color: #F4F7FB;
+}
+
+body:has(#interface-pro) .btn-primary,
+body:has(#interface-etab) .btn-primary,
+body:has(#interface-bo) .btn-primary {
+  color: #fff;
+  border-radius: var(--urgad-radius-sm);
+  box-shadow: 0 10px 24px -12px rgba(36, 107, 253, .75);
+}
+body:has(#interface-pro) .btn-primary:hover,
+body:has(#interface-etab) .btn-primary:hover,
+body:has(#interface-bo) .btn-primary:hover {
+  box-shadow: 0 14px 28px -12px rgba(36, 107, 253, .85);
+}
+body:has(#interface-pro) .btn,
+body:has(#interface-etab) .btn,
+body:has(#interface-bo) .btn {
+  border-radius: var(--urgad-radius-sm);
+}
+body:has(#interface-pro) .btn-ghost,
+body:has(#interface-etab) .btn-ghost,
+body:has(#interface-bo) .btn-ghost {
+  background: #fff;
+}
+body:has(#interface-pro) .route-tab.active,
+body:has(#interface-pro) .chat-bubble.sent,
+body:has(#interface-pro) .chat-input button,
+body:has(#interface-pro) .msg-avatar,
+body:has(#interface-pro) .msg-unread,
+body:has(#interface-pro) .prof-option.selected .prof-option-icon,
+body:has(#interface-pro) .prof-option.selected .check,
+body:has(#interface-pro) .profile-avatar,
+body:has(#interface-pro) .route-btn-icon,
+body:has(#interface-etab) .etab-user-avatar,
+body:has(#interface-etab) .plan-card .plan-badge,
+body:has(#interface-bo) .bo-nav-item.active,
+body:has(#interface-bo) .bo-admin-avatar,
+body:has(#interface-bo) .bo-user-avatar,
+body:has(#interface-pro) .switch-btn.active,
+body:has(#interface-etab) .switch-btn.active,
+body:has(#interface-bo) .switch-btn.active,
+body:has(#interface-pro) .detail-avatar-bo {
+  color: #fff;
+}
+body:has(#interface-bo) .bo-nav-item.active .badge {
+  background: #fff;
+  color: var(--urgad-blue-h);
+}
+body:has(#interface-etab) .etab-nav-item.active {
+  background: rgba(36, 107, 253, .1);
+  color: var(--urgad-blue-h);
+  border-color: rgba(36, 107, 253, .2);
+}
+body:has(#interface-pro) .nav-item.active { color: var(--urgad-blue-h); }
+
+body:has(#interface-pro) .form-group input,
+body:has(#interface-pro) .form-group select,
+body:has(#interface-pro) .form-group textarea,
+body:has(#interface-etab) .form-group input,
+body:has(#interface-etab) .form-group select,
+body:has(#interface-etab) .form-group textarea,
+body:has(#interface-bo) .form-group input,
+body:has(#interface-bo) .form-group select,
+body:has(#interface-bo) .form-group textarea,
+body:has(#interface-pro) .chat-input input,
+body:has(#interface-bo) .bo-search {
+  background: #fff;
+  border-radius: var(--urgad-radius-sm);
+}
+body:has(#interface-pro) .form-group input:focus,
+body:has(#interface-pro) .form-group select:focus,
+body:has(#interface-pro) .form-group textarea:focus,
+body:has(#interface-etab) .form-group input:focus,
+body:has(#interface-etab) .form-group select:focus,
+body:has(#interface-etab) .form-group textarea:focus,
+body:has(#interface-bo) .form-group input:focus,
+body:has(#interface-bo) .bo-search:focus,
+body:has(#interface-pro) .chat-input input:focus {
+  border-color: var(--urgad-blue);
+  box-shadow: 0 0 0 3px rgba(36, 107, 253, .2);
+  background: #fff;
+}
+body:has(#interface-pro) .bo-card,
+body:has(#interface-etab) .bo-card,
+body:has(#interface-bo) .bo-card,
+body:has(#interface-pro) .mission-card,
+body:has(#interface-etab) .gate-card,
+body:has(#interface-pro) .detail-section,
+body:has(#interface-etab) .plan-card,
+body:has(#interface-pro) .toast,
+body:has(#interface-etab) .toast,
+body:has(#interface-bo) .toast {
+  box-shadow: var(--urgad-shadow-soft);
+}
+body:has(#interface-pro) .prof-option.selected,
+body:has(#interface-pro) .radius-option.selected,
+body:has(#interface-pro) .filter-chip.active,
+body:has(#interface-bo) .filter-chip.active,
+body:has(#interface-etab) .filter-chip.active {
+  background: rgba(36, 107, 253, .08);
+  box-shadow: 0 0 0 3px rgba(36, 107, 253, .16);
+}
+body:has(#interface-pro) .profile-menu-icon.gold,
+body:has(#interface-bo) .bo-stat .stat-icon.gold,
+body:has(#interface-pro) .feed-icon.gold,
+body:has(#interface-etab) .welcome-point-ico {
+  background: rgba(36, 107, 253, .1);
+  color: var(--urgad-blue-h);
+  border-color: rgba(36, 107, 253, .22);
+}
+body:has(#interface-etab) .gate-shell {
+  background:
+    radial-gradient(ellipse at top left, rgba(36, 107, 253, .14), transparent 42%),
+    radial-gradient(ellipse at bottom right, rgba(66, 191, 161, .18), transparent 46%),
+    var(--urgad-bg);
+}
+body:has(#interface-etab) .plan-card.featured {
+  border-color: rgba(36, 107, 253, .45);
+  box-shadow: 0 0 0 1px rgba(36, 107, 253, .18);
+  background: linear-gradient(180deg, rgba(36, 107, 253, .07), #fff 46%);
+}
+body:has(#interface-bo) #role-gate {
+  background: var(--urgad-bg) !important;
+}
+body:has(#interface-bo) .bo-topbar,
+body:has(#interface-etab) .etab-mobile-bar {
+  background: rgba(255, 255, 255, .96);
+  color: var(--urgad-ink);
+}
+body:has(#interface-bo) .btn-dossier {
+  color: #fff;
+}
+body:has(#interface-pro) .leaflet-control-attribution,
+body:has(#interface-etab) .leaflet-control-attribution,
+body:has(#interface-bo) .leaflet-control-attribution {
+  background: rgba(255, 255, 255, .88) !important;
+  color: var(--urgad-muted) !important;
+}
+body:has(#interface-pro) .mission-card:hover,
+body:has(#interface-etab) .mission-card:hover {
+  border-color: rgba(36, 107, 253, .35);
+  box-shadow: var(--urgad-shadow-soft);
+}
+body:has(#interface-pro) .upload-box:hover,
+body:has(#interface-etab) .upload-box:hover {
+  border-color: var(--urgad-blue);
+  background: rgba(36, 107, 253, .04);
+}
+body:has(#interface-pro) .modal,
+body:has(#interface-etab) .modal,
+body:has(#interface-bo) .modal {
+  background: #fff;
+  color: var(--urgad-ink);
+  border-radius: var(--urgad-radius);
+  box-shadow: var(--urgad-shadow);
+}
