@@ -1162,8 +1162,13 @@ async function bootPro(){
   try { await UrgadApi.health(); }
   catch(e){ toast('error','API', e.message||'API injoignable'); }
   const q = new URLSearchParams(location.search || '');
-  if(q.get('forgot') === '1' && !UrgadApi.token('professional')){ showProScreen('forgot'); return; }
-  if(!UrgadApi.token('professional')){ showProScreen('welcome'); return; }
+  if(!UrgadApi.token('professional')){
+    if(q.get('forgot') === '1'){ showProScreen('forgot'); return; }
+    if(q.get('inscription') === '1'){ showProScreen('register'); return; }
+    if(q.get('connexion') === '1'){ showProScreen('login'); return; }
+    showProScreen('welcome');
+    return;
+  }
   try {
     await refreshPro();
     showProScreen('home');

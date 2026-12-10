@@ -206,6 +206,8 @@ app.use(express.static(previewDir, {
   setHeaders(res, filePath) {
     if (/\.html?$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    } else if (/[/\\]vitrine[/\\].+\.(?:webp|jpe?g)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800');
     }
   },
 }));
